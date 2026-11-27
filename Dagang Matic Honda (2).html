@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dagang Matic Honda</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🛵%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#edf0ee;--card:#fff;--ink:#16211e;--mut:#5b6964;--line:#d3dbd7;--acc:#0e5a4a;--on:#fff;--ok:#0b7a4b;--warn:#9a6200;--bad:#b3261e;--tag:#fff4c2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101615;--card:#18211f;--ink:#e8eeec;--mut:#9aa9a3;--line:#2b3834;--acc:#4fd1b0;--on:#06231c;--ok:#4fd18f;--warn:#e8b04a;--bad:#ff8a80;--tag:#3a3516}}
+:root[data-theme="dark"]{--bg:#101615;--card:#18211f;--ink:#e8eeec;--mut:#9aa9a3;--line:#2b3834;--acc:#4fd1b0;--on:#06231c;--ok:#4fd18f;--warn:#e8b04a;--bad:#ff8a80;--tag:#3a3516}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{padding:16px 16px 4px}
+h1{font-size:22px;margin:0;letter-spacing:-.3px}
+header p{margin:2px 0 0;color:var(--mut);font-size:13px}
+main{padding:8px 12px;max-width:640px;margin:0 auto}
+.sec{display:none}.sec.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}
+input,select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:inherit;border:0;border-radius:8px;padding:10px 14px;background:var(--acc);color:var(--on);font-weight:600}
+button.g{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.m{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.m b{font-size:16px}.s{font-size:13px;color:var(--mut)}
+.tag{background:var(--tag);border-radius:10px 10px 10px 2px;padding:12px;border:1px dashed var(--warn)}
+.big{font-size:30px;font-weight:800;letter-spacing:-.8px}
+.ok{color:var(--ok)}.wr{color:var(--warn)}.bd{color:var(--bad)}
+.ln{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ln:last-child{border:0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
+nav button{flex:1;background:transparent;color:var(--mut);border-radius:0;padding:12px 2px;font-size:12px}
+.chk select{width:auto;flex:none;padding:6px 4px;font-size:14px}
+nav button.on{color:var(--acc);box-shadow:inset 0 3px 0 var(--acc)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.chk input{width:22px;height:22px;margin-top:1px;flex:none}
+h3{margin:14px 0 2px;font-size:15px}
+</style></head><body>
+<header><h1>Dagang Matic Honda</h1><p>Katalog 2008–2026, hitung harga beli dan jual, catat unit. Khusus pasar Bandung.</p></header>
+<main>
+<section class="sec on" id="katalog">
+<div class="card"><div class="row"><div><label for="ky">Tahun motor</label><select id="ky"></select></div><div><label for="kq">Cari model</label><input id="kq" placeholder="Beat, Vario, PCX..."></div></div></div>
+<div id="klist"></div>
+<p class="s">Harga adalah harga iklan (belum dinego) dari pantauan iklan OLX Bandung Raya, dilengkapi data portal nasional. Harga jadi biasanya lebih rendah; tab Hitung otomatis memotong 4% untuk nego. Iklan Facebook tidak bisa saya baca, jadi catat sendiri di tab Pantau.</p>
+</section>
+
+<section class="sec" id="hitung">
+<div class="card">
+<label for="hm">Model</label><select id="hm"></select><label for="hv">Varian</label><select id="hv"></select>
+<div class="row"><div><label for="hy">Tahun</label><select id="hy"></select></div><div><label for="hc">Kondisi</label><select id="hc"><option value="1.07">Mulus</option><option value="1" selected>Normal</option><option value="0.88">Banyak PR</option></select></div></div>
+<div class="row"><div><label for="ha">Koreksi pasar dan nego (%)</label><input id="ha" type="number" inputmode="numeric" value="-4"></div><div><label for="hj">Harga jual target (Rp)</label><input id="hj" type="number" inputmode="numeric"></div></div>
+<div class="row"><div><label for="hk">Kilometer</label><select id="hk"><option value="1.04">Di bawah 10 rb</option><option value="1" selected>10–30 rb</option><option value="0.97">30–50 rb</option><option value="0.93">50–80 rb</option><option value="0.88">Di atas 80 rb</option></select></div><div><label for="hp">Pajak</label><select id="hp"><option value="1" selected>Hidup</option><option value="0.97">Mati kurang 1 th</option><option value="0.92">Mati lebih 1 th</option></select></div></div><div class="row"><div><label for="hl">Plat</label><select id="hl"><option value="1" selected>D (Bandung)</option><option value="0.96">Luar kota (B, dll)</option></select></div><div><label for="hs">Surat</label><select id="hs"><option value="1" selected>Lengkap</option><option value="0.93">BPKB belum ada / bermasalah</option></select></div></div>
+<p class="s" id="hest"></p>
+</div>
+<div class="card"><b>Biaya</b> <span class="s">disesuaikan kelas motor, ubah jika perlu</span><div id="costs"></div></div>
+<div class="card"><div class="row"><div><label for="hmg">Target laba (Rp)</label><input id="hmg" type="number" inputmode="numeric" value="1000000"></div><div><label for="ht">Harga tawar / beli (Rp)</label><input id="ht" type="number" inputmode="numeric" placeholder="opsional"></div></div></div>
+<div class="tag" id="out"></div>
+<div style="margin:10px 0"><button id="save">Simpan ke Unit</button></div>
+<div class="card"><div class="m"><b>Kalibrasi faktor harga</b><button class="g" id="fkb">Atur</button></div><div id="fkx"></div></div>
+</section>
+
+<section class="sec" id="unit">
+<div class="card" id="usum"></div>
+<div id="ulist"></div><div class="card" id="udb"></div><div class="card" id="ucal"></div><div class="row" style="margin:10px 0"><button class="g" id="rlap">Salin laporan</button><button class="g" id="rcsv">Salin CSV</button></div>
+<div class="card" id="ubk"></div><div class="row" style="margin-top:10px"><button class="g" id="exp">Salin cadangan</button><button class="g" id="imp">Pulihkan cadangan</button></div><button class="g" id="shr" style="width:100%;margin-top:8px">Kirim cadangan lewat aplikasi lain</button>
+<p class="s">Data tersimpan di browser HP ini. Cadangan mencakup unit, catatan Pantau, dan centang checklist. Salin sebelum membersihkan browser atau ganti HP.</p>
+</section>
+
+<section class="sec" id="pantau"><div class="card"><b>Catat harga iklan</b><p class="s">Tulis harga iklan yang Anda lihat di Marketplace, grup, atau postingan Facebook, atau di OLX. Jika sebuah model, tahun, dan varian punya 3 catatan atau lebih, tab Hitung memakai mediannya.</p><label for="pm">Model</label><select id="pm"></select><div class="row"><div><label for="py">Tahun</label><select id="py"></select></div><div><label for="pv">Varian</label><select id="pv"></select></div></div><div class="row"><div><label for="pp">Harga iklan (Rp)</label><input id="pp" type="number" inputmode="numeric"></div><div><label for="ps">Sumber</label><select id="ps"><option>Marketplace</option><option>Grup FB</option><option>Postingan FB</option><option>OLX</option><option>Lainnya</option></select></div></div><div style="margin-top:10px"><button id="padd">Simpan iklan</button></div></div><div id="plist"></div></section>
+<section class="sec" id="iklan"><div class="card"><b>Cek cepat iklan</b><p class="s">Isi model dan harga iklan yang sedang Anda lihat.</p><label for="qm">Model</label><select id="qm"></select><div class="row"><div><label for="qy">Tahun</label><select id="qy"></select></div><div><label for="qv">Varian</label><select id="qv"></select></div></div><div class="row"><div><label for="qk">Kilometer</label><select id="qk"></select></div><div><label for="qp">Harga iklan (Rp)</label><input id="qp" type="number" inputmode="numeric"></div></div></div><div class="tag" id="qout"></div><div class="row" style="margin:10px 0"><button id="qgo">Hitung lengkap</button><button class="g" id="qlog">Catat ke Pantau</button></div></section>
+<section class="sec" id="cek"><div class="card" id="csum"></div><div class="card" id="clist"></div><div class="row" style="margin:10px 0"><button class="g" id="creset">Kosongkan centang</button><button class="g" id="cedit">Atur biaya</button></div></section>
+</main>
+<nav><button data-t="katalog" class="on">Katalog</button><button data-t="iklan">Iklan</button><button data-t="hitung">Hitung</button><button data-t="unit">Unit</button><button data-t="pantau">Pantau</button><button data-t="cek">Survei</button></nav>
+<script>
+const NOW=2026;
+/* [nama, tahun awal, tahun akhir, cc, mutu data 0-2, [tahun, harga iklan tengah (juta), ...], [[varian, selisih juta]]] */
+const M=[["Beat Karbu",2008,2012,110,2,[2008,7.5,2012,8],[["Standar",0]]],
+["Beat FI / eSP",2012,2019,110,2,[2012,8.2,2014,8.9,2016,10,2017,10.7,2018,11.5,2019,11.9],[["Pop / Eco",0],["CBS ISS",0.8],["Sporty",1.2]]],
+["Beat eSAF (desain baru)",2020,2026,110,2,[2020,12.9,2021,13.9,2022,14,2023,14.9,2024,15.8,2025,16.75,2026,17.4],[["CBS",0],["Deluxe",0.8],["Deluxe Smart Key",1.3]]],
+["Beat Street",2016,2026,110,1,[2016,10.5,2017,12,2018,12.2,2019,12.8,2022,14.4,2025,16.9,2026,17.5],[["Standar",0]]],
+["Vario Techno 110",2008,2014,110,1,[2008,6.5,2011,6.8,2014,7.5],[["Standar",0]]],
+["Vario 110 FI / eSP",2014,2018,110,0,[2014,7.5,2018,10],[["Standar",0]]],
+["Vario Techno 125 / KZR",2012,2014,125,2,[2012,10.5,2013,10.8,2014,11.3],[["Standar",0],["CBS ISS",0.8]]],
+["Vario 125 eSP LED",2015,2018,125,2,[2015,12.5,2016,13.7,2017,14.5,2018,15.5],[["Standar",0]]],
+["Vario 125 All New / facelift",2018,2026,125,2,[2018,15.5,2019,17,2020,17.2,2022,18.5,2024,21.8,2025,22.5,2026,24],[["CBS",0],["CBS ISS",0.4]]],
+["Vario 150",2015,2022,150,2,[2015,12.5,2016,14.5,2019,16,2021,20,2022,21],[["Standar",0],["Keyless",1.5]]],
+["Vario 160",2022,2026,160,2,[2022,20.5,2023,22.3,2024,24.2,2025,25.8,2026,26.5],[["CBS",0],["ABS",1.5]]],
+["Scoopy FI",2010,2016,110,1,[2010,6.5,2013,7.4,2014,8.7,2015,10.2,2016,11.5],[["Standar",0]]],
+["Scoopy eSP",2017,2026,110,2,[2017,12.5,2019,14.8,2020,15,2021,16,2023,18,2024,19,2025,20.3,2026,21.5],[["Sporty",0],["Fashion",0.4],["Stylish / Prestige",1.2]]],
+["Spacy",2011,2014,110,2,[2011,7,2012,7.4,2013,7.8,2014,8.5],[["Standar",0]]],
+["Genio",2019,2026,110,2,[2019,12,2020,12,2021,12.5,2022,13.5,2023,15.8,2024,16.2,2025,17.8,2026,18.8],[["CBS",0],["CBS ISS",0.5]]],
+["Stylo 160",2024,2026,160,1,[2024,26.9,2025,28,2026,29],[["CBS",0],["ABS",2.2]]],
+["PCX 150",2014,2020,150,1,[2014,17,2016,18.5,2018,19.5,2019,20.5,2020,22.5],[["CBS",0],["ABS",2]]],
+["PCX 160",2021,2026,160,2,[2021,25.9,2022,28.7,2023,28.9,2024,29.2,2025,31,2026,32.5],[["CBS",0],["ABS",2.3],["ABS RoadSync",5]]],
+["ADV 150",2019,2022,150,1,[2019,25,2020,25.5,2021,25.5,2022,27],[["CBS",0],["ABS",2.5]]],
+["ADV 160",2022,2026,160,2,[2022,29.5,2023,31,2024,32.3,2025,33.5,2026,35],[["CBS",0],["ABS",2.5]]],
+["Forza 250",2018,2026,250,1,[2018,70,2019,67,2021,73,2022,78,2024,84,2026,88],[["Standar",0]]],
+["SH150i",2017,2021,150,0,[2017,26,2018,26.5,2020,28,2021,29],[["Standar",0]]]];
+const S=[.18,.12,.08],Q=["Estimasi kasar, iklan minim","Beberapa iklan Bandung dan nasional, sebagian interpolasi","Banyak iklan OLX Bandung"];
+const C=[["svc","Service dan ganti oli",250000],["part","Ganti part / perbaikan",300000],["cuci","Poles, cuci, cat ulang",100000],["pajak","Pajak, STNK, balik nama",300000],["ong","Ongkos transport dan surat",100000],["iklan","Iklan dan komisi",150000]];
+const CK={"STNK":["STNK asli ada","Data STNK sesuai fisik motor (warna, tahun)","STNK 5 tahunan belum habis (tidak perlu ganti plat)"],"BPKB":["BPKB asli ada","Nama BPKB sama dengan penjual","Tidak sedang digadai atau leasing"],"Pajak":["Pajak tahunan hidup","Tidak ada tunggakan atau denda pajak"],"Cek fisik nomor rangka dan mesin (kaleng)":["Nomor rangka cocok dengan STNK dan BPKB","Nomor mesin cocok dengan STNK dan BPKB","Nomor tidak dikorek atau dilas ulang"],"KTP dan kuitansi":["KTP pemilik asli ada","Kuitansi jual beli bermaterai siap"],"Mesin":["Starter pagi langsung hidup","Suara halus, tidak kasar","Tidak ada asap putih atau biru","Tidak rembes oli","CVT tidak jedug atau gredek"],"Kaki-kaki":["Shock depan belakang tidak bocor","Stang lurus, tidak oblak","Velg dan bearing roda normal","Rangka tidak bekas tabrak"],"Kelistrikan":["Aki dan pengisian normal","Lampu, sein, klakson, rem berfungsi","Speedometer dan indikator normal"],"Body dan test ride":["Cat dan body tidak banyak dempul","Ban dan rem masih layak","Test ride: tarikan, rem, tidak getar"]};
+const CKC={"Starter pagi langsung hidup":150000,"Suara halus, tidak kasar":600000,"Tidak ada asap putih atau biru":800000,"Tidak rembes oli":250000,"CVT tidak jedug atau gredek":450000,"Shock depan belakang tidak bocor":400000,"Stang lurus, tidak oblak":300000,"Velg dan bearing roda normal":250000,"Aki dan pengisian normal":250000,"Lampu, sein, klakson, rem berfungsi":150000,"Speedometer dan indikator normal":300000,"Cat dan body tidak banyak dempul":500000,"Ban dan rem masih layak":400000,"Test ride: tarikan, rem, tidak getar":300000};
+let ced=false;
+function cke(x,t,o){return x in o?+o[x]||0:CKC[x]?Math.round(CKC[x]*t/50000)*50000:0}
+function ckx(){const d=ld("chk",{}),o=ld("ckc",{}),t=tier(+$("hm").value);let sum=0,n=0,w=[];Object.keys(CK).forEach(g=>CK[g].forEach(x=>{if(d[g+"|"+x]!=="bad")return;n++;const c=cke(x,t,o);if(c>0)sum+=c;else w.push(x)}));return{sum,n,w}}
+const FKD={};let fkopen=false;
+const cx=x=>x.ca!=null?x.ca:x.c;
+const th=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+const VD=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value");
+function fm(el){el.type="text";el.setAttribute("inputmode","numeric");Object.defineProperty(el,"value",{configurable:true,get(){return VD.get.call(el).replace(/\D/g,"")},set(v){const r=typeof v==="number"?String(Math.round(v)):String(v==null?"":v).replace(/\D/g,"");VD.set.call(el,r?th(r):"")}});
+el.addEventListener("input",()=>{const r=VD.get.call(el),n=r.slice(0,el.selectionStart).replace(/\D/g,"").length,raw=r.replace(/\D/g,""),f=raw?th(raw):"";if(r!==f){VD.set.call(el,f);let p=0,k=0;while(p<f.length&&k<n){if(/\d/.test(f[p]))k++;p++}el.setSelectionRange(p,p)}})}
+const td=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dy=(a,b)=>a&&b?Math.max(0,Math.round((new Date(b)-new Date(a))/864e5)):null;
+const $=i=>document.getElementById(i);
+const rp=n=>"Rp "+Math.round(n).toLocaleString("id-ID");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const est=(m,y,c=1,a=0,j=0)=>{const p=M[m][5];let v=p[1];if(y>=p[p.length-2])v=p[p.length-1];else for(let i=0;i<p.length-2;i+=2)if(y>=p[i]&&y<=p[i+2]){v=p[i+1]+(p[i+3]-p[i+1])*(y-p[i])/(p[i+2]-p[i]);break}return Math.round((v+M[m][6][j][1])*1e6*c*(1+a/100)/50000)*50000};
+const yrs=(a,b)=>{let o="";for(let y=b;y>=a;y--)o+=`<option>${y}</option>`;return o};
+
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,.sec").forEach(e=>e.classList.remove("on"));b.classList.add("on");$(b.dataset.t).classList.add("on");scrollTo(0,0);if(b.dataset.t==="unit")ru();if(b.dataset.t==="pantau")rl();if(b.dataset.t==="hitung")calc(false);if(b.dataset.t==="cek")rc()});
+
+/* Katalog */
+$("ky").innerHTML=yrs(2008,NOW);$("ky").value=2020;
+function rk(){const y=+$("ky").value,q=$("kq").value.toLowerCase();let h="";
+M.forEach((m,i)=>{if(y<m[1]||y>m[2]||!m[0].toLowerCase().includes(q))return;const e=est(i,y);
+h+=`<div class="card m"><div><b>${esc(m[0])}</b><div class="s">${m[3]} cc, produksi ${m[1]}–${m[2]}</div>${m[6].map((v,j)=>`<div class="s">${v[0]}: ${rp(est(i,y,1,0,j))}</div>`).join("")}<div class="s">${Q[m[4]]} (±${Math.round(S[m[4]]*100)}%)</div></div><button data-i="${i}">Hitung</button></div>`});
+$("klist").innerHTML=h||'<div class="card s">Tidak ada model untuk tahun dan kata kunci ini.</div>';
+$("klist").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("hm").value=b.dataset.i;fy();dc();$("hy").value=y;calc(true);document.querySelector('nav [data-t="hitung"]').click()})}
+$("ky").onchange=rk;$("kq").oninput=rk;
+
+/* Hitung */
+$("hm").innerHTML=M.map((m,i)=>`<option value="${i}">${esc(m[0])} (${m[1]}–${m[2]})</option>`).join("");
+$("costs").innerHTML=C.map(c=>`<label for="c_${c[0]}">${c[1]}</label><input id="c_${c[0]}" type="number" inputmode="numeric" value="${c[2]}">`).join("");
+const tier=m=>{const n=M[m][0],c=M[m][3];return /Forza/.test(n)?3:/SH/.test(n)?2.5:/PCX|ADV/.test(n)?1.7:c>=150?1.3:c>=125?1.15:1};
+function dc(){const t=tier(+$("hm").value);C.forEach(c=>{if(["svc","part","cuci","pajak"].includes(c[0]))$("c_"+c[0]).value=Math.round(c[2]*t/50000)*50000})}
+function fy(){const m=M[+$("hm").value];$("hy").innerHTML=yrs(m[1],m[2]);$("hv").innerHTML=m[6].map((v,j)=>`<option value="${j}">${v[0]}</option>`).join("")}
+function lg(m,y,v){const mn=M[m][0],vn=M[m][6][v]?M[m][6][v][0]:"";return ld("log",[]).filter(x=>x.y===y&&(x.mn?x.mn===mn&&x.vn===vn:x.m===m&&x.v===v)).map(x=>x.p).sort((a,b)=>a-b)}
+const med=a=>a.length%2?a[(a.length-1)/2]:(a[a.length/2-1]+a[a.length/2])/2;
+function calc(reset){const m=+$("hm").value,y=+$("hy").value,vr=+$("hv").value||0,cc=+$("hc").value*+$("hk").value*+$("hp").value*+$("hl").value*+$("hs").value,ad=+$("ha").value||0,L=lg(m,y,vr);let e=est(m,y,cc,ad,vr),src=Q[M[m][4]];
+if(L.length>=3){e=Math.round(med(L)*cc*(1+ad/100)/50000)*50000;src="median "+L.length+" iklan catatan Anda"}
+$("hest").textContent="Perkiraan harga pasar: "+rp(e)+" ("+src+")"+(Math.abs(cc-1)>.001?"; faktor kondisi, km, pajak, plat, surat: "+(cc>1?"+":"")+((cc-1)*100).toFixed(1)+"%":"");const hs=hist(m,y,vr);if(hs)$("hest").textContent+=" | Riwayat Anda: beli rata-rata "+rp(hs.b)+(hs.s?", terjual rata-rata "+rp(hs.s):"")+" ("+hs.n+" unit)";if(reset)$("hj").value=e;
+const J=+$("hj").value||e,ck=ckx(),cost=C.reduce((s,c)=>s+(+$("c_"+c[0]).value||0),0)+ck.sum,mg=+$("hmg").value||0,T=+$("ht").value||0,mx=J-cost-mg,fast=J*.95;
+let v="";if(T){const p=J-cost-T,cls=p>=mg?"ok":p>0?"wr":"bd",t=p>=mg?"Layak dibeli":p>0?"Tipis, tawar lagi":"Rugi, jangan diambil";
+v=`<div class="ln"><span>Laba jika beli ${rp(T)}</span><b class="${cls}">${rp(p)}</b></div><div class="ln"><span>Laba jika jual cepat (−5%)</span><b>${rp(fast-cost-T)}</b></div><div class="big ${cls}" style="font-size:20px;margin-top:6px">${t}</div>`}
+$("out").innerHTML=`<div class="s">Harga beli maksimal</div><div class="big">${rp(Math.max(mx,0))}</div><div class="s">${mx<0?"Dengan biaya dan target laba ini, tidak ada harga beli yang masuk.":"Di atas harga ini, laba target tidak tercapai."}</div><div style="margin-top:8px"><div class="ln"><span>Harga jual target</span><b>${rp(J)}</b></div><div class="ln"><span>Total biaya</span><b>${rp(cost)}</b></div>${ck.n?`<div class="s">Termasuk ${rp(ck.sum)} perbaikan dari checklist survei (${ck.n} masalah)</div>`:""}${v}</div>${ck.w.length?`<div class="s bd" style="margin-top:8px">Perhatian, bermasalah: ${ck.w.map(esc).join("; ")}</div>`:""}`;
+return{J,cost,T,m,y}}
+$("hm").onchange=()=>{fy();dc();calc(true)};
+["hy","hv","hc","ha","hk","hp","hl","hs"].forEach(i=>$(i).oninput=()=>calc(true));
+["hj","hmg","ht",...C.map(c=>"c_"+c[0])].forEach(i=>$(i).oninput=()=>calc(false));
+$("save").onclick=()=>{const r=calc(false);if(!r.T){alert("Isi harga tawar / beli dulu.");return}
+const u=ld("units",[]);u.unshift({id:Date.now(),n:M[r.m][0]+" "+M[r.m][6][+$("hv").value||0][0]+" "+r.y,b:r.T,c:r.cost,t:r.J,s:null,d:td(),ds:null,mn:M[r.m][0],vn:M[r.m][6][+$("hv").value||0][0],y:r.y,km:$("hk").selectedOptions[0].text,pj:$("hp").selectedOptions[0].text,pl:$("hl").selectedOptions[0].text,sr:$("hs").selectedOptions[0].text,kd:$("hc").selectedOptions[0].text});sv("units",u);document.querySelector('nav [data-t="unit"]').click()};
+
+/* Unit */
+function ru(){rdb();rbk();rcal();const u=ld("units",[]);const st=u.filter(x=>x.s==null),sd=u.filter(x=>x.s!=null),dd=sd.map(x=>dy(x.d,x.ds)).filter(v=>v!=null),av=dd.length?Math.round(dd.reduce((a,b)=>a+b,0)/dd.length):null;
+$("usum").innerHTML=`<div class="ln"><span>Unit di stok</span><b>${st.length}</b></div><div class="ln"><span>Modal tertahan</span><b>${rp(st.reduce((s,x)=>s+x.b+cx(x),0))}</b></div><div class="ln"><span>Laba terealisasi (${sd.length} unit)</span><b>${rp(sd.reduce((s,x)=>s+x.s-x.b-cx(x),0))}</b></div>${av!=null?`<div class="ln"><span>Rata-rata lama sampai laku</span><b>${av} hari</b></div>`:""}`;
+$("ulist").innerHTML=u.length?u.map(x=>{const sold=x.s!=null,p=(sold?x.s:x.t)-x.b-cx(x),n=dy(x.d,sold?x.ds:td());return `<div class="card"><div class="m"><b>${esc(x.n)}</b><span class="s">${sold?"Terjual":"Stok"}</span></div><div class="ln"><span>Beli + biaya</span><span>${rp(x.b)} + ${rp(cx(x))}${x.ca!=null?" (aktual)":""}</span></div>${x.ca!=null?`<div class="ln"><span>Biaya estimasi lalu aktual</span><span>${rp(x.c)} → ${rp(x.ca)}</span></div>`:""}<div class="ln"><span>${sold?"Harga jual":"Target jual"}</span><span>${rp(sold?x.s:x.t)}</span></div><div class="ln"><span>${sold?"Laba":"Perkiraan laba"}</span><b class="${p>0?"ok":"bd"}">${rp(p)}</b></div>${x.d&&n!=null?`<div class="ln"><span>Beli ${esc(x.d)}${sold&&x.ds?", jual "+esc(x.ds):""}</span><span>${n} hari${sold?" sampai laku":" di stok"}</span></div>`:""}<div class="row" style="margin-top:8px">${sold?"<span></span>":`<button data-a="s" data-id="${x.id}">Tandai terjual</button>`}<button class="g" data-a="e" data-id="${x.id}">Edit</button></div><button class="g" data-a="d" data-id="${x.id}" style="margin-top:8px;width:100%">Hapus</button></div>`}).join(""):'<div class="card s">Belum ada unit. Hitung dulu di tab Hitung, lalu tekan Simpan ke Unit.</div>';
+$("ulist").querySelectorAll("button").forEach(b=>b.onclick=()=>{let u=ld("units",[]);const id=+b.dataset.id,x=u.find(z=>z.id===id);if(!x)return;const a=b.dataset.a,nm=(t,v)=>{const r=prompt(t,v===""?"":th(v));return r===null?null:+String(r).replace(/\D/g,"")},dt=(t,v)=>{const r=prompt(t+" (YYYY-MM-DD)",v||td());return r===null?null:/^\d{4}-\d{2}-\d{2}$/.test(r.trim())?r.trim():v||td()};
+if(a==="d"){if(!confirm("Hapus unit ini?"))return;u=u.filter(z=>z.id!==id)}
+else if(a==="s"){const n=nm("Harga jual akhir (Rp):","");if(!n)return;x.s=n;const d=dt("Tanggal jual",td());if(d)x.ds=d;const ca=nm("Biaya aktual total (Rp), estimasi "+th(x.c)+". Kosongkan jika belum tahu:","");if(ca>0)x.ca=ca}
+else{const nn=prompt("Nama unit:",x.n);if(nn===null)return;const b1=nm("Harga beli (Rp):",x.b),c1=nm("Total biaya (Rp):",x.c),t1=nm("Target jual (Rp):",x.t);const ca1=nm("Biaya aktual (Rp), kosongkan jika belum ada:",x.ca==null?"":x.ca);if(b1===null||c1===null||t1===null||ca1===null)return;x.n=nn.trim()||x.n;x.b=b1;x.c=c1;x.t=t1;x.ca=ca1>0?ca1:null;const d1=dt("Tanggal beli",x.d);if(d1)x.d=d1;if(x.s!=null){const s1=nm("Harga jual (Rp):",x.s);if(s1)x.s=s1;const d2=dt("Tanggal jual",x.ds);if(d2)x.ds=d2}}
+sv("units",u);ru()})}
+$("exp").onclick=()=>{sv("lastbk",td());rbk();const t=JSON.stringify({v:2,units:ld("units",[]),log:ld("log",[]),chk:ld("chk",{}),ckc:ld("ckc",{}),fk:ld("fk",{})});(navigator.clipboard?navigator.clipboard.writeText(t).then(()=>alert("Cadangan disalin. Tempel ke catatan atau chat.")):Promise.reject()).catch(()=>prompt("Salin teks ini:",t))};
+$("imp").onclick=()=>{const t=prompt("Tempel teks cadangan:");if(!t)return;try{let o=JSON.parse(t);if(Array.isArray(o))o={units:o};if(!o||typeof o!=="object")throw 0;const u=ld("units",[]),ids=new Set(u.map(x=>x.id));(o.units||[]).forEach(x=>{if(x&&x.id&&!ids.has(x.id))u.push(x)});sv("units",u);const l=ld("log",[]),ks=new Set(l.map(x=>JSON.stringify(x)));(o.log||[]).forEach(x=>{if(x&&x.p&&!ks.has(JSON.stringify(x)))l.push(x)});sv("log",l);if(o.chk&&typeof o.chk==="object"){const c=ld("chk",{});Object.keys(o.chk).forEach(k=>{if(o.chk[k])c[k]=o.chk[k]===true?"ok":o.chk[k]});sv("chk",c);rc()}if(o.ckc&&typeof o.ckc==="object"){const c=ld("ckc",{});Object.assign(c,o.ckc);sv("ckc",c)}if(o.fk&&typeof o.fk==="object"){sv("fk",o.fk);applyFK();syq()}mig();rc();ru();alert("Cadangan dipulihkan.")}catch(e){alert("Teks cadangan tidak valid.")}};
+
+/* Checklist */
+function rc(){const d=ld("chk",{}),co=ld("ckc",{}),tr=tier(+$("hm").value);let h=ced?'<p class="s">Isi biaya perbaikan tiap poin (Rp). Nilai yang Anda isi dipakai apa adanya untuk semua model. Isi 0 jika hanya sebagai peringatan.</p><button class="g" id="cdef" style="width:100%">Kembalikan biaya awal</button>':"";Object.keys(CK).forEach(g=>{h+=`<h3>${g}</h3>`;CK[g].forEach(t=>{const k=g+"|"+t;h+=`${ced?`<div class="chk"><span style="flex:1;font-size:15px">${t}</span><input data-c="${esc(t)}" value="${cke(t,tr,co)}" style="width:110px"></div>`:`<div class="chk"><span style="flex:1;font-size:15px">${t}</span><select data-k="${esc(k)}">${[["","Belum"],["ok","OK"],["bad","Masalah"]].map(o=>`<option value="${o[0]}"${(d[k]===true?"ok":d[k]||"")===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select></div>`}`})});
+$("clist").innerHTML=h;$("clist").querySelectorAll("select").forEach(i=>i.onchange=()=>{const d=ld("chk",{});d[i.dataset.k]=i.value;sv("chk",d);cs()});
+$("clist").querySelectorAll("input").forEach(i=>{fm(i);i.value=i.value;i.oninput=()=>{const o=ld("ckc",{});o[i.dataset.c]=+i.value||0;sv("ckc",o);cs()}});
+if($("cdef"))$("cdef").onclick=()=>{if(confirm("Kembalikan semua biaya checklist ke nilai awal?")){sv("ckc",{});rc()}};
+$("cedit").textContent=ced?"Selesai atur biaya":"Atur biaya";cs()}
+function cs(){const k=ckx(),m=M[+$("hm").value];$("csum").innerHTML=`<div class="ln"><span>Masalah ditemukan</span><b>${k.n}</b></div><div class="ln"><span>Perkiraan biaya perbaikan</span><b>${rp(k.sum)}</b></div><div class="s">Estimasi kasar untuk ${esc(m[0])} (ganti model di tab Hitung). Pilih Masalah pada temuan survei, biayanya otomatis masuk Total biaya di tab Hitung.</div>${k.w.length?`<div class="s bd">Perhatian, tanpa estimasi biaya (risiko surat atau rangka): ${k.w.map(esc).join("; ")}</div>`:""}`}
+$("creset").onclick=()=>{sv("chk",{});rc()};
+
+/* Pantau */
+$("pm").innerHTML=$("hm").innerHTML;
+function fp(){const m=M[+$("pm").value];$("py").innerHTML=yrs(m[1],m[2]);$("pv").innerHTML=m[6].map((v,j)=>`<option value="${j}">${v[0]}</option>`).join("")}
+$("pm").onchange=fp;
+function rl(){const d=ld("log",[]),g={};d.filter(x=>x.mn).forEach(x=>{const k=x.mn+"|"+x.vn+"|"+x.y;(g[k]=g[k]||[]).push(x)});const ks=Object.keys(g);
+$("plist").innerHTML=ks.length?ks.map(k=>{const a=g[k],p=a.map(x=>x.p).sort((u,w)=>u-w),x=a[0],n=M[x.m];return `<div class="card"><div class="m"><b>${esc(x.mn)} ${esc(x.vn)} ${x.y}</b><b>${rp(med(p))}</b></div><div class="s">${a.length} iklan, ${rp(p[0])} – ${rp(p[p.length-1])}; ${[...new Set(a.map(z=>z.s))].map(esc).join(", ")}</div>${a.length<3?'<div class="s">Butuh minimal 3 iklan agar dipakai di tab Hitung.</div>':""}<button class="g" data-k="${k}" style="margin-top:8px">Hapus kelompok</button></div>`}).join(""):'<div class="card s">Belum ada catatan.</div>';
+$("plist").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(!confirm("Hapus catatan kelompok ini?"))return;sv("log",ld("log",[]).filter(x=>x.mn+"|"+x.vn+"|"+x.y!==b.dataset.k));rl()})}
+$("padd").onclick=()=>{const p=+$("pp").value;if(!p){alert("Isi harga iklan dulu.");return}const d=ld("log",[]);d.push({m:+$("pm").value,y:+$("py").value,v:+$("pv").value,mn:M[+$("pm").value][0],vn:M[+$("pm").value][6][+$("pv").value][0],p,s:$("ps").value,t:Date.now()});sv("log",d);$("pp").value="";rl()};
+/* Cek iklan */
+const mk=(m,y,v,f,ad)=>{const L=lg(m,y,v);return L.length>=3?Math.round(med(L)*f*(1+ad/100)/50000)*50000:est(m,y,f,ad,v)};
+function fq(){const m=M[+$("qm").value];$("qy").innerHTML=yrs(m[1],m[2]);$("qv").innerHTML=m[6].map((v,j)=>`<option value="${j}">${v[0]}</option>`).join("")}
+function rq(){const m=+$("qm").value,y=+$("qy").value,v=+$("qv").value||0,f=+$("qk").value,P=+$("qp").value,t=tier(m);
+if(!P){$("qout").innerHTML='<div class="s">Isi harga iklan untuk melihat penilaiannya.</div>';return}
+const ask=mk(m,y,v,f,0),J=mk(m,y,v,f,-4),cost=C.reduce((s,c)=>s+(["svc","part","cuci","pajak"].includes(c[0])?Math.round(c[2]*t/50000)*50000:c[2]),0),mg=+$("hmg").value||0,mx=J-cost-mg,r=P/ask,
+lb=r<.92?["Murah, cek kenapa (surat, mesin, bekas tabrak)","ok"]:r<=1.05?["Wajar","ok"]:r<=1.15?["Agak mahal, nego","wr"]:["Mahal untuk pasaran","bd"],
+nm=P<=mx?["Masuk batas beli (laba target tercapai)","ok"]:P<=mx+500000?["Sedikit di atas batas, coba nego","wr"]:["Di atas batas beli","bd"];
+$("qout").innerHTML=`<div class="big ${lb[1]}" style="font-size:22px">${lb[0]}</div><div class="s">${r>=1?"+":""}${Math.round((r-1)*100)}% dari harga iklan pasaran</div><div style="margin-top:8px"><div class="ln"><span>Harga iklan pasaran model ini</span><b>${rp(ask)}</b></div><div class="ln"><span>Harga jual realistis (−4%)</span><b>${rp(J)}</b></div><div class="ln"><span>Perkiraan biaya</span><b>${rp(cost)}</b></div><div class="ln"><span>Batas beli (laba ${rp(mg)})</span><b>${rp(Math.max(mx,0))}</b></div></div><div class="big ${nm[1]}" style="font-size:18px;margin-top:6px">${nm[0]}</div>${mx>0?`<div class="s">Saran tawar awal: ${rp(Math.round(Math.min(P*.92,mx)/50000)*50000)}</div>`:""}`}
+applyFK();$("qm").innerHTML=$("hm").innerHTML;$("qk").innerHTML=$("hk").innerHTML;$("qm").value=2;fq();$("qy").value=2022;
+$("qm").onchange=()=>{fq();rq()};["qy","qv","qk","qp"].forEach(i=>$(i).oninput=rq);
+$("qgo").onclick=()=>{const P=+$("qp").value;$("hm").value=$("qm").value;fy();dc();$("hy").value=$("qy").value;$("hv").value=$("qv").value;$("hk").value=$("qk").value;calc(true);if(P)$("ht").value=P;calc(false);document.querySelector('nav [data-t="hitung"]').click()};
+$("qlog").onclick=()=>{const P=+$("qp").value,f=+$("qk").value;if(!P){alert("Isi harga iklan dulu.");return}const d=ld("log",[]);d.push({m:+$("qm").value,y:+$("qy").value,v:+$("qv").value,mn:M[+$("qm").value][0],vn:M[+$("qm").value][6][+$("qv").value][0],p:Math.round(P/f/50000)*50000,s:"Cek cepat",t:Date.now()});sv("log",d);alert("Tersimpan di Pantau (disetarakan ke kilometer 10–30 rb).");$("qp").value="";rq()};
+rq();
+["hj","hmg","ht","pp","qp",...C.map(c=>"c_"+c[0])].forEach(i=>{fm($(i));$(i).value=$(i).value});
+$("cedit").onclick=()=>{ced=!ced;rc()};
+/* Database dan laporan */
+function gk(x){return x.mn?x.mn+" "+x.vn+" "+x.y:x.n}
+function grp(){const g={};ld("units",[]).forEach(x=>{const k=gk(x);(g[k]=g[k]||[]).push(x)});return Object.keys(g).map(k=>{const a=g[k],s=a.filter(x=>x.s!=null),av=(r,f)=>r.length?r.reduce((t,x)=>t+f(x),0)/r.length:null;const sa=s.filter(x=>x.ca!=null);return{k,ca:av(sa,x=>x.ca),ce:av(sa,x=>x.c),n:a.length,ns:s.length,b:av(a,x=>x.b),s:av(s,x=>x.s),l:av(s,x=>x.s-x.b-cx(x)),h:av(s.filter(x=>dy(x.d,x.ds)!=null),x=>dy(x.d,x.ds))}}).sort((a,b)=>b.n-a.n)}
+function hist(m,y,v){const a=ld("units",[]).filter(x=>x.mn===M[m][0]&&x.vn===M[m][6][v][0]&&x.y===y),s=a.filter(x=>x.s!=null);return a.length?{n:a.length,b:a.reduce((t,x)=>t+x.b,0)/a.length,s:s.length?s.reduce((t,x)=>t+x.s,0)/s.length:null}:null}
+function rdb(){const g=grp();$("udb").innerHTML='<b>Database harga Anda</b>'+(g.length?g.map(r=>`<div class="ln" style="display:block"><b>${esc(r.k)}</b><div class="s">${r.n} unit dibeli, rata-rata beli ${rp(r.b)}</div>${r.ns?`<div class="s">${r.ns} terjual: rata-rata jual ${rp(r.s)}, laba ${rp(r.l)}${r.h!=null?", "+Math.round(r.h)+" hari":""}</div>`:""}${r.ca!=null?`<div class="s">Biaya: estimasi ${rp(r.ce)}, aktual ${rp(r.ca)}</div>`:""}</div>`).join(""):'<p class="s">Belum ada data. Unit yang Anda simpan dan tandai terjual menjadi acuan harga, dan muncul di tab Hitung untuk model yang sama.</p>')}
+function lap(){const u=ld("units",[]),st=u.filter(x=>x.s==null),sd=u.filter(x=>x.s!=null);let t="LAPORAN DAGANG MATIC HONDA\nTanggal: "+td()+"\n\nUnit di stok: "+st.length+"\nModal tertahan: "+rp(st.reduce((s,x)=>s+x.b+cx(x),0))+"\nLaba terealisasi ("+sd.length+" unit): "+rp(sd.reduce((s,x)=>s+x.s-x.b-cx(x),0))+"\n\nRIWAYAT UNIT\n";
+u.forEach((x,i)=>{const so=x.s!=null,p=(so?x.s:x.t)-x.b-cx(x),n=dy(x.d,so?x.ds:td());t+=(i+1)+". "+x.n+" ["+(so?"Terjual":"Stok")+"]\n   Beli "+(x.d||"-")+": "+rp(x.b)+" + biaya "+rp(cx(x))+(x.ca!=null?" (aktual, estimasi "+rp(x.c)+")":"")+"\n   "+(so?"Jual "+(x.ds||"-")+": "+rp(x.s):"Target jual: "+rp(x.t))+"\n   "+(so?"Laba: ":"Perkiraan laba: ")+rp(p)+(n!=null?" ("+n+" hari)":"")+(x.km?"\n   Km "+x.km+", pajak "+x.pj+", plat "+x.pl+", surat "+x.sr+", kondisi "+x.kd:"")+"\n"});
+t+="\nRATA-RATA PER MODEL\n";grp().forEach(r=>{t+="- "+r.k+": "+r.n+" unit, beli "+rp(r.b)+(r.ns?", jual "+rp(r.s)+", laba "+rp(r.l):"")+"\n"});return t}
+function csv(){const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"',h=["Tanggal beli","Tanggal jual","Model","Varian","Tahun","Kilometer","Pajak","Plat","Surat","Kondisi","Harga beli","Biaya estimasi","Biaya aktual","Harga jual/target","Laba","Hari","Status"];return [h.map(q).join(",")].concat(ld("units",[]).map(x=>{const so=x.s!=null;return [x.d,x.ds,x.mn||x.n,x.vn,x.y,x.km,x.pj,x.pl,x.sr,x.kd,x.b,x.c,x.ca,so?x.s:x.t,(so?x.s:x.t)-x.b-cx(x),dy(x.d,so?x.ds:td()),so?"Terjual":"Stok"].map(q).join(",")})).join("\n")}
+const cp=(t,m)=>{(navigator.clipboard?navigator.clipboard.writeText(t).then(()=>alert(m)):Promise.reject()).catch(()=>prompt("Salin teks ini:",t))};
+$("rlap").onclick=()=>cp(lap(),"Laporan disalin. Tempel ke catatan atau chat.");$("rcsv").onclick=()=>cp(csv(),"CSV disalin. Tempel ke Excel atau Google Sheets.");
+/* Kalibrasi, cadangan, migrasi */
+function applyFK(){const fk=ld("fk",{});["hc","hk","hp","hl","hs"].forEach(id=>{const el=$(id);if(!FKD[id])FKD[id]=[...el.options].map(o=>+o.value);[...el.options].forEach((o,i)=>{o.value=fk[id]&&fk[id][i]!=null?fk[id][i]:FKD[id][i]})})}
+function syq(){[...$("qk").options].forEach((p,j)=>{if($("hk").options[j])p.value=$("hk").options[j].value})}
+function rfk(){const o=$("fkx");if(!fkopen){o.innerHTML="";return}
+const L={hc:"Kondisi",hk:"Kilometer",hp:"Pajak",hl:"Plat",hs:"Surat"};let h='<p class="s">Isi dalam persen terhadap harga normal. Contoh: -8 berarti harga turun 8%, 4 berarti naik 4%. Setelah 10\u201320 transaksi, bandingkan dengan harga nyata unit Anda lalu sesuaikan.</p>';
+Object.keys(L).forEach(id=>{h+=`<h3>${L[id]}</h3>`;[...$(id).options].forEach((op,i)=>{h+=`<div class="chk"><span style="flex:1;font-size:15px">${esc(op.text)}</span><input type="number" inputmode="decimal" step="0.5" data-f="${id}" data-i="${i}" value="${Math.round((+op.value-1)*1000)/10}" style="width:90px"><span class="s">%</span></div>`})});
+h+='<button class="g" id="fkd" style="width:100%;margin-top:8px">Kembalikan nilai awal</button>';o.innerHTML=h;
+o.querySelectorAll("input").forEach(i=>i.oninput=()=>{const fk=ld("fk",{}),id=i.dataset.f,k=+i.dataset.i;fk[id]=fk[id]||FKD[id].slice();fk[id][k]=Math.round((1+(+i.value||0)/100)*1000)/1000;sv("fk",fk);applyFK();syq();calc(false);rq()});
+$("fkd").onclick=()=>{if(confirm("Kembalikan semua faktor ke nilai awal?")){sv("fk",{});applyFK();syq();rfk();calc(false);rq()}}}
+$("fkb").onclick=()=>{fkopen=!fkopen;$("fkb").textContent=fkopen?"Tutup":"Atur";rfk()};
+function mig(){const l=ld("log",[]);let ch=0;l.forEach(x=>{if(!x.mn&&M[x.m]&&M[x.m][6][x.v]){x.mn=M[x.m][0];x.vn=M[x.m][6][x.v][0];ch=1}});if(ch)sv("log",l)}
+function rbk(){const t=ld("lastbk",null),has=ld("units",[]).length||ld("log",[]).length,dd=t?dy(t,td()):null,bad=has&&(dd==null||dd>7);$("ubk").innerHTML=`<div class="ln"><span>Cadangan terakhir</span><b class="${bad?"bd":"ok"}">${t?esc(t)+" ("+dd+" hari lalu)":"Belum pernah"}</b></div>${bad?'<div class="s bd">Salin atau kirim cadangan sekarang. Data hanya ada di browser HP ini.</div>':'<div class="s">Data hanya ada di browser HP ini, tidak sinkron antar perangkat. Cadangkan rutin, misalnya seminggu sekali.</div>'}`}
+function rcal(){const s=ld("units",[]).filter(x=>x.s!=null),a=s.filter(x=>x.t>0),ca=s.filter(x=>x.ca!=null&&x.c>0),pc=v=>(v>=0?"+":"")+(Math.round(v*10)/10)+"%";let h='<b>Kalibrasi</b>';
+h+=`<div class="s">${s.length} unit terjual. Disarankan 10\u201320 transaksi sebelum menyesuaikan angka.</div>`;
+if(a.length){const d=a.reduce((t,x)=>t+(x.s-x.t)/x.t,0)/a.length*100;h+=`<div class="ln"><span>Harga jual aktual vs target</span><b class="${d<-3?"bd":"ok"}">${pc(d)}</b></div><div class="s">${d<-3?"Unit cenderung laku di bawah target. Turunkan faktor harga atau koreksi pasar di tab Hitung.":"Target jual sudah cukup dekat dengan kenyataan."}</div>`}
+if(ca.length){const d=ca.reduce((t,x)=>t+(x.ca-x.c)/x.c,0)/ca.length*100;h+=`<div class="ln"><span>Biaya aktual vs estimasi</span><b class="${d>10?"bd":"ok"}">${pc(d)}</b></div><div class="s">${d>10?"Biaya sebenarnya lebih besar dari estimasi. Naikkan biaya di tab Hitung dan biaya poin di tab Survei.":"Estimasi biaya sudah cukup dekat."}</div>`}
+if(!a.length&&!ca.length)h+='<div class="s">Belum ada unit terjual. Catat harga jual dan biaya aktual saat menandai unit terjual.</div>';
+$("ucal").innerHTML=h}
+$("shr").style.display=navigator.share?"block":"none";$("shr").onclick=()=>navigator.share({title:"Cadangan Dagang Matic Honda",text:JSON.stringify({v:2,units:ld("units",[]),log:ld("log",[]),chk:ld("chk",{}),ckc:ld("ckc",{}),fk:ld("fk",{})})}).then(()=>{sv("lastbk",td());rbk()}).catch(()=>{});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+mig();
+$("hm").value=2;fy();dc();$("hy").value=2022;fp();rk();calc(true);rc();
+</script></body></html>
